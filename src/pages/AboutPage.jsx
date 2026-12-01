@@ -32,7 +32,7 @@ export default function AboutPage() {
           <h2 className="text-xl font-bold text-ink-primary">Nossa Missão Editorial</h2>
         </div>
         <p>
-          O <strong className="text-ink-primary">Quest Bagual</strong> (<code className="text-brand-500">https://questbagual.site/</code>) nasceu de uma necessidade real de jogadores de jogos de extração e gerenciamento de esconderijo: encontrar informações diretas, legíveis e sem poluição visual enquanto a partida está rolando no monitor principal.
+          O <strong className="text-ink-primary">Quest Bagual</strong> (<code className="text-brand-500">https://www.questbagual.site/</code>) nasceu de uma necessidade real de jogadores de jogos de extração e gerenciamento de esconderijo: encontrar informações diretas, legíveis e sem poluição visual enquanto a partida está rolando no monitor principal.
         </p>
         <p>
           Em vez de vídeos longos de 20 minutos para descobrir qual ferramenta abre determinada carga ou quais itens devem ser guardados na <em>Collection Table</em>, estruturamos cada pasta do site com <strong className="text-ink-primary">Resumo em 30 Segundos</strong>, tabelas de referência imediata e checklists salvos localmente no navegador do jogador.

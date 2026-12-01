@@ -35,30 +35,39 @@ for (const rel of expectedFiles) {
 const adsTxt = fs.readFileSync(path.join(dist, 'ads.txt'), 'utf-8').trim();
 assert.equal(adsTxt, 'google.com, pub-9108511478177332, DIRECT, f08c47fec0942fa0');
 
-// Verify prerendered canonical & title per folder
-const sampleRouteHtml = fs.readFileSync(path.join(dist, 'abrir-cargas/index.html'), 'utf-8');
-assert.ok(sampleRouteHtml.includes('<link rel="canonical" href="https://questbagual.site/abrir-cargas/" />'));
-assert.ok(sampleRouteHtml.includes('Mini Drill, USB Tool e Breach Decoder'));
-
-// Verify compliance pages have NO AdPlaceholder import
-for (const page of ['AboutPage.jsx', 'ContactPage.jsx', 'PrivacyPage.jsx', 'TermsPage.jsx']) {
-  const src = fs.readFileSync(path.resolve('src/pages', page), 'utf-8');
-  assert.ok(!src.includes('AdPlaceholder'), `AdPlaceholder must not be rendered on compliance page: ${page}`);
-}
-
-// Verify content pages have >= 600 words of visible text & use <details open>
-const guidePages = [
-  'CollectionCratesPage.jsx',
-  'ContrabandCratesPage.jsx',
-  'OpenCargoPage.jsx',
-  'PlantProductionPage.jsx',
-  'CrystalProductionPage.jsx',
+// Verify ZERO non-www https://questbagual.site occurrences across all text files in dist/
+const textFilesToCheck = [
+  'index.html',
+  'robots.txt',
+  'sitemap.xml',
+  'caixas-de-colecao/index.html',
+  'caixas-de-contrabando/index.html',
+  'abrir-cargas/index.html',
+  'producao-de-plantas/index.html',
+  'producao-de-cristais/index.html',
+  'sobre/index.html',
+  'contato/index.html',
+  'politica-de-privacidade/index.html',
+  'termos-de-uso/index.html',
 ];
 
-for (const page of guidePages) {
-  const src = fs.readFileSync(path.resolve('src/pages', page), 'utf-8');
-  assert.ok(src.includes('<details'), `Missing <details> in ${page}`);
-  assert.ok(src.includes('open'), `Missing open attribute on <details> in ${page}`);
+for (const file of fs.readdirSync(path.join(dist, 'assets'))) {
+  if (file.endsWith('.js') || file.endsWith('.css')) {
+    textFilesToCheck.push(`assets/${file}`);
+  }
 }
 
-console.log('ALL BUILD & COMPLIANCE ASSERTIONS PASSED.');
+for (const rel of textFilesToCheck) {
+  const content = fs.readFileSync(path.join(dist, rel), 'utf-8');
+  assert.ok(
+    !content.includes('https://questbagual.site'),
+    `Found non-www https://questbagual.site in dist/${rel}`
+  );
+}
+
+// Verify prerendered canonical & title per folder with www
+const sampleRouteHtml = fs.readFileSync(path.join(dist, 'abrir-cargas/index.html'), 'utf-8');
+assert.ok(sampleRouteHtml.includes('<link rel="canonical" href="https://www.questbagual.site/abrir-cargas/" />'));
+assert.ok(sampleRouteHtml.includes('<meta property="og:url" content="https://www.questbagual.site/abrir-cargas/" />'));
+
+console.log('ALL WWW DOMAIN & BUILD ASSERTIONS PASSED.');

@@ -1,9 +1,11 @@
 import { useEffect } from 'react';
 
+const BASE_URL = 'https://www.questbagual.site';
+
 export function useSEO({ title, description, canonicalPath = '/', faqs = [], isArticle = true }) {
   useEffect(() => {
     const cleanPath = canonicalPath === '/' ? '/' : `/${canonicalPath.replace(/^\/|\/$/g, '')}/`;
-    const fullUrl = `https://questbagual.site${cleanPath}`;
+    const fullUrl = `${BASE_URL}${cleanPath}`;
 
     if (title) {
       document.title = title;
@@ -53,7 +55,7 @@ export function useSEO({ title, description, canonicalPath = '/', faqs = [], isA
         publisher: {
           '@type': 'Organization',
           name: 'Quest Bagual',
-          url: 'https://questbagual.site/',
+          url: `${BASE_URL}/`,
         },
       });
     }

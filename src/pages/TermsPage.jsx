@@ -21,7 +21,7 @@ export default function TermsPage() {
           Termos de Uso
         </h1>
         <p className="text-ink-muted mt-2 text-sm">
-          Vigência: 2026 • Portal Quest Bagual (https://questbagual.site/)
+          Vigência: 2026 • Portal Quest Bagual (https://www.questbagual.site/)
         </p>
       </header>
 

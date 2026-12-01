@@ -7,6 +7,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 const distDir = path.join(rootDir, 'dist');
 const publicDir = path.join(rootDir, 'public');
+const BASE_URL = 'https://www.questbagual.site';
 
 // shortcut: solid-brand PNG/ICO generator via stdlib zlib, replace with designed raster assets if custom art is needed
 function makeCrcTable() {
@@ -191,7 +192,7 @@ if (!fs.existsSync(baseHtmlPath)) {
 const baseHtml = fs.readFileSync(baseHtmlPath, 'utf-8');
 
 for (const route of ROUTES_META) {
-  const url = `https://questbagual.site/${route.folder}/`;
+  const url = `${BASE_URL}/${route.folder}/`;
   let html = baseHtml
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${route.title}</title>`)
     .replace(

@@ -33,7 +33,7 @@ export default function PrivacyPage() {
           </h2>
         </div>
         <p>
-          O portal <strong className="text-ink-primary">Quest Bagual</strong> (<code className="text-brand-500">https://questbagual.site/</code>) respeita integralmente a sua privacidade e opera em conformidade com a <strong className="text-ink-primary">Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 — LGPD)</strong>. Nosso site é uma aplicação 100% <em>Client-Side</em> de consulta editorial: não exigimos cadastro, não criamos contas de usuário e não coletamos dados pessoais sensíveis em banco de dados próprio.
+          O portal <strong className="text-ink-primary">Quest Bagual</strong> (<code className="text-brand-500">https://www.questbagual.site/</code>) respeita integralmente a sua privacidade e opera em conformidade com a <strong className="text-ink-primary">Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 — LGPD)</strong>. Nosso site é uma aplicação 100% <em>Client-Side</em> de consulta editorial: não exigimos cadastro, não criamos contas de usuário e não coletamos dados pessoais sensíveis em banco de dados próprio.
         </p>
       </section>
 
